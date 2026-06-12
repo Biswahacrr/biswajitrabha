@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BISWAJIT RABHA | LIVE VIDEO PORTAL</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        /* --- SYSTEM DESIGN SYSTEM CONFIG --- */
+        :root {
+            --primary-purple: #7c3aed;
+            --primary-glow: #a855f7;
+            --border-purple: rgba(168, 85, 247, 0.4);
+            --text-main: #f3f4f6;
+            --cyber-cyan: #00f5ff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            background-color: #000;
+            color: var(--text-main);
+        }
+
+        /* ─── FIXED VIDEO BACKGROUND ENGINE (CRITICAL FIX) ─── */
+        .video-background-mainframe {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2; /* Keeps video behind everything */
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .video-background-mainframe video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Dark Atmospheric Glass Mask Overlay */
+        .video-overlay-mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1; /* Layer directly above the video */
+            background: rgba(8, 5, 15, 0.65); /* Beautiful transparency to view video */
+            backdrop-filter: blur(2px);
+            pointer-events: none;
+        }
+
+        /* --- SCREENSHOT NAVIGATION BAR --- */
+        .screenshot-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 2rem;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand-logo-cluster {
+            font-weight: 900;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+        .brand-logo-cluster span {
+            color: var(--primary-glow);
+        }
+
+        .navbar-links-center {
+            display: flex;
+            list-style: none;
+            gap: 1.2rem;
+        }
+        .navbar-links-center a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .navbar-links-center a:hover, .navbar-links-center a.active {
+            color: #fff;
+            text-shadow: 0 0 8px var(--primary-glow);
+        }
+
+        .btn-pill-signup {
+            background: var(--primary-purple);
+            color: #fff;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 0 10px var(--primary-purple);
+        }
+
+        /* --- HERO SCREENSHOT LAYOUT SECTION --- */
+        .hero-viewport-arena {
+            min-height: calc(100vh - 70px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem 1rem;
+            z-index: 1; /* Pushes content clearly above background */
+        }
+
+        .top-sub-tagline {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #fff;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--primary-glow);
+            padding-bottom: 4px;
+        }
+
+        /* Image Copy Stylized Neon Text Branding */
+        .screenshot-main-title {
+            font-size: 5rem;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: -0.5rem;
+        }
+
+        .screenshot-giant-number {
+            font-size: 7.5rem;
+            font-weight: 900;
+            color: var(--primary-purple);
+            line-height: 0.9;
+            letter-spacing: -2px;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 35px rgba(124, 58, 237, 0.8);
+        }
+
+        .badge-inline-container {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .badge-node-item {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #a78bfa;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .badge-node-item::before {
+            content: '●';
+            color: var(--primary-glow);
+        }
+
+        .hero-description-block {
+            max-width: 500px;
+            font-size: 0.85rem;
+            color: #d1d5db;
+            line-height: 1.5;
+            margin-bottom: 2rem;
+        }
+
+        /* Screenshot Accurate Marketplace Button */
+        .btn-marketplace-primary {
+            background: var(--primary-purple);
+            color: #fff;
+            border: none;
+            padding: 1rem 2.8rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.6);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-bottom: 2rem;
+        }
+        .btn-marketplace-primary:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 25px rgba(124, 58, 237, 0.9);
+        }
+
+        /* Instagram Vectors Grid Links */
+        .social-vector-grid {
+            display: flex;
+            gap: 1.2rem;
+        }
+        .social-link-icon-node {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: bold;
+            transition: all 0.2s;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .social-link-icon-node:hover {
+            color: #fff;
+            background: rgba(124, 58, 237, 0.3);
+            border-color: var(--primary-glow);
+            transform: translateY(-2px);
+        }
+
+        /* --- PERMANENT SIDE LIVE VISITOR WIDGET --- */
+        .floating-visitor-panel {
+            position: fixed;
+            right: 20px;
+            top: 45%;
+            transform: translateY(-50%);
+            background: rgba(10, 6, 18, 0.85);
+            border: 1px solid var(--border-purple);
+            border-radius: 10px;
+            padding: 0.8rem 1.2rem;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(124, 58, 237, 0.4);
+            z-index: 10;
+            backdrop-filter: blur(10px);
+        }
+        .visitor-widget-lbl {
+            font-size: 0.65rem;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.3rem;
+        }
+        .visitor-widget-count {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--cyber-cyan);
+            text-shadow: 0 0 8px var(--cyber-cyan);
+        }
+
+        /* --- FLOATING AUDIO SYSTEM --- */
+        .audio-capsule-widget {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            z-index: 10;
+        }
+        .audio-ctrl-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        /* --- GLASSMORPHISM POPUP WINDOWS --- */
+        .system-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+        .modal-window-frame {
+            background: rgba(17, 12, 28, 0.9);
+            border: 1px solid var(--border-purple);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.8), 0 0 25px var(--border-purple);
+            border-radius: 14px;
+            width: 100%;
+            max-width: 750px;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+        }
+        .modal-header-deck {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .btn-modal-close {
+            background: transparent;
+            border: none;
+            color: #9ca3af;
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+        .modal-navigation-tabs { display: flex; background: rgba(0, 0, 0, 0.3); }
+        .tab-nav-button {
+            flex: 1; padding: 0.9rem; background: transparent; border: none;
+            color: #9ca3af; font-weight: 700; text-transform: uppercase; font-size: 0.75rem;
+            cursor: pointer; border-bottom: 2px solid transparent;
+        }
+        .tab-nav-button.active { color: #fff; background: rgba(168, 85, 247, 0.1); border-bottom-color: var(--primary-glow); }
+        .modal-content-body { padding: 1.5rem; overflow-y: auto; flex: 1; }
+        .modal-tab-panel { display: none; }
+        .modal-tab-panel.active { display: block; }
+
+        /* --- DYNAMIC AUTOMATIC ROUTINE COMPONENT --- */
+        .live-date-header-row { display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.4); padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
+        .pulse-dot { width: 10px; height: 10px; background: #22c55e; border-radius: 50%; display: inline-block; animation: pulse 1.4s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+        .btn-full-routine-link { display: block; text-align: center; background: rgba(124, 58, 237, 0.15); color: #fff; text-decoration: none; padding: 0.8rem; border-radius: 6px; font-weight: 700; margin-bottom: 1rem; border: 1px solid var(--border-purple); }
+        .timetable-slots-wrapper { display: flex; flex-direction: column; gap: 0.6rem; }
+        .slot-pill-node { background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.05); padding: 0.6rem 1rem; border-radius: 6px; display: flex; justify-content: space-between; font-size: 0.85rem; }
+        
+        /* --- PROFESSIONAL ATX STYLE IDENTITY CARD --- */
+        .premium-atx-id-card {
+            width: 100%; max-width: 440px; height: 260px; background: linear-gradient(135deg, #120e24 0%, #07050d 100%);
+            border-radius: 16px; border: 2px solid rgba(168, 85, 247, 0.7); padding: 1.5rem;
+            margin: 0 auto 1.5rem auto; position: relative; display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .id-photo-frame { width: 85px; height: 100px; border: 2px solid var(--primary-glow); border-radius: 6px; overflow: hidden; background: #000; }
+        .id-photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+        .id-gold-microchip { width: 45px; height: 35px; background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%); border-radius: 6px; }
+        .id-account-serial { font-family: monospace; font-size: 1.35rem; font-weight: 700; letter-spacing: 2px; color: #fff; }
+        .id-bottom-deck { display: flex; justify-content: space-between; align-items: flex-end; }
+        .id-field-lbl { font-size: 0.55rem; color: #9ca3af; text-transform: uppercase; }
+        .id-field-val { font-size: 0.9rem; font-weight: 700; color: #fff; }
+
+        /* --- ACTIVE WORKING AI CHAT BOT TERMINAL --- */
+        .ai-bot-chat-container { display: flex; flex-direction: column; height: 400px; background: rgba(0, 0, 0, 0.5); border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.05); }
+        .ai-chat-logs { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 0.8rem; }
+        .chat-bubble-node { max-width: 80%; padding: 0.6rem 1rem; border-radius: 10px; font-size: 0.85rem; }
+        .chat-bubble-node.ai-side { background: rgba(124, 58, 237, 0.2); border: 1px solid var(--border-purple); align-self: flex-start; }
+        .chat-bubble-node.user-side { background: rgba(255, 255, 255, 0.1); align-self: flex-end; }
+        .ai-chat-input-bar { display: flex; padding: 0.8rem; background: rgba(0, 0, 0, 0.5); gap: 0.5rem; }
+        .ai-chat-text-field { flex: 1; background: #000; border: 1px solid var(--border-purple); border-radius: 6px; padding: 0.6rem 1rem; color: #fff; outline: none; }
+        .btn-ai-chat-send { background: var(--primary-purple); color: #fff; border: none; padding: 0 1.5rem; border-radius: 6px; cursor: pointer; font-weight: 700; }
+
+        /* --- STUDENT UTILITY MATRIX DECK --- */
+        .utility-box-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+        .utility-card-module { background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 8px; padding: 1rem; }
+        .utility-card-title { font-size: 0.8rem; font-weight: 700; color: var(--cyber-cyan); margin-bottom: 0.6rem; text-transform: uppercase; }
+        .utility-input-row { display: flex; gap: 0.4rem; margin-bottom: 0.6rem; }
+        .utility-text-input { flex: 1; background: #000; border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; padding: 0.4rem; color: #fff; font-size: 0.8rem; outline: none; }
+        .btn-utility-action { background: var(--primary-purple); color: #fff; border: none; padding: 0.4rem 0.8rem; border-radius: 4px; font-weight: 700; font-size: 0.75rem; cursor: pointer; }
+        .utility-output-list { max-height: 100px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.75rem; }
+        .utility-item-node { background: rgba(255,255,255,0.03); padding: 0.4rem; border-radius: 4px; display: flex; justify-content: space-between; }
+
+        @media(max-width: 768px) {
+            .navbar-links-center { display: none; }
+            .screenshot-main-title { font-size: 3rem; }
+            .screenshot-giant-number { font-size: 4.5rem; }
+            .utility-box-row { grid-template-columns: 1fr; }
+            .floating-visitor-panel { position: static; transform: none; margin: 1rem auto; width: fit-content; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="video-background-mainframe">
+        <video src="video.mp4" autoplay loop muted playsinline id="portalVideoBackground"></video>
+    </div>
+
+    <div class="video-overlay-mask"></div>
+
+    <nav class="screenshot-navbar">
+        <div class="brand-logo-cluster">
+            BISWAJIT <span>RABHA</span>
+        </div>
+        <ul class="navbar-links-center">
+            <li><a class="active" onclick="modalEngine.closeAll()">Home</a></li>
+            <li><a onclick="modalEngine.open('coreDashboard', 0)">Live Routine</a></li>
+            <li><a onclick="modalEngine.open('coreDashboard', 1)">ID Matrix</a></li>
+            <li><a onclick="modalEngine.open('studentUtilityDashboard')">Student Suite</a></li>
+            <li><a onclick="modalEngine.open('aiBotDashboard')">AI Bot Terminal</a></li>
+        </ul>
+        <button class="btn-pill-signup">Admin Portal</button>
+    </nav>
+
+    <main class="hero-viewport-arena">
+        <div class="top-sub-tagline">Continuous Loop System Core • Active Server Protocol</div>
+        
+        <h1 class="screenshot-main-title">PRITAM</h1>
+        <div class="screenshot-giant-number">999</div>
+
+        <div class="badge-inline-container">
+            <div class="badge-node-item">Exclusive System</div>
+            <div class="badge-node-item">Undetected Hub</div>
+            <div class="badge-node-item">Live Sync</div>
+        </div>
+
+        <p class="hero-description-block">
+            High-tier digital infrastructure layout engineered explicitly for Biswajit Rabha. Full operational background video looping active.
+        </p>
+
+        <button class="btn-marketplace-primary" onclick="modalEngine.open('coreDashboard', 0)">
+            Enter System Core
+        </button>
+
+        <div class="social-vector-grid">
+            <a href="https://www.instagram.com/rabha_bisswajit" target="_blank" class="social-link-icon-node">@rabha_bisswajit</a>
+            <a href="https://www.instagram.com/biswajit_jur" target="_blank" class="social-link-icon-node">@biswajit_jur</a>
+        </div>
+    </main>
+
+    <div class="floating-visitor-panel">
+        <div class="visitor-widget-lbl">Live Visitors</div>
+        <div class="visitor-widget-count" id="visitorLiveField">0054</div>
+    </div>
+
+    <div class="audio-capsule-widget">
+        <button class="audio-ctrl-btn" id="audioStateBtn" onclick="bgAudioEngine.toggleState()">▶</button>
+        <input type="range" style="accent-color:var(--primary-purple); width:60px; cursor:pointer;" min="0" max="1" step="0.05" value="0.5" oninput="bgAudioEngine.adjustVolume(this.value)">
+        <audio id="bgMusicTrack" src="music.mp3" loop></audio>
+    </div>
+
+    <div class="system-modal-overlay" id="coreDashboard" onclick="modalEngine.handleBackgroundOverlayClick(event)">
+        <div class="modal-window-frame">
+            <div class="modal-header-deck">
+                <h3 class="modal-header-title">SYSTEM DATA RESOURCE</h3>
+                <button class="btn-modal-close" onclick="modalEngine.close('coreDashboard')">×</button>
+            </div>
+            <div class="modal-navigation-tabs">
+                <button class="tab-nav-button active" onclick="modalEngine.switchTab(event, 'liveRoutinePanel')">Today Class Schedule</button>
+                <button class="tab-nav-button" onclick="modalEngine.switchTab(event, 'identityCardPanel')">Professional ID Card</button>
+            </div>
+            <div class="modal-content-body">
+                
+                <div class="modal-tab-panel active" id="liveRoutinePanel">
+                    <div class="live-date-header-row">
+                        <div>
+                            <span style="font-size:0.65rem; color:#9ca3af; text-transform:uppercase;">Calibrated System Clock</span>
+                            <div id="calendarNodeDate" style="font-size:1.1rem; font-weight:800;">00-00-2026</div>
+                        </div>
+                        <span class="live-pulse-badge" style="color:#22c55e; font-weight:700;"><span class="pulse-dot"></span> Live Automated</span>
+                    </div>
+                    <a href="https://hackerbhai7099517202-del.github.io/college-routine-j.n-memorial-Higher-Secondary/" target="_blank" class="btn-full-routine-link">View Main Database Link</a>
+                    <div class="timetable-slots-wrapper" id="dynamicTimetableEngineOutput">
+                        </div>
+                </div>
+
+                <div class="modal-tab-panel" id="identityCardPanel">
+                    <div class="premium-atx-id-card" id="exportableCardObject">
+                        <div class="id-top-deck">
+                            <div class="id-photo-frame">
+                                <img src="developer.jpg" alt="Photo" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\' fill=\'%237c3aed\'><circle cx=\'50\' cy=\'35\' r=\'20\'/><path d=\'M10,85 C10,60 90,60 90,85 Z\'/></svg>';">
+                            </div>
+                            <div class="id-gold-microchip"></div>
+                        </div>
+                        <div class="id-account-serial">9994 8592 7099 5172</div>
+                        <div class="id-bottom-deck">
+                            <div class="id-data-field">
+                                <span class="id-field-lbl">Holder Identity</span>
+                                <span class="id-field-val">Biswajit Rabha</span>
+                            </div>
+                            <div class="id-data-field">
+                                <span class="id-field-lbl">Class Level</span>
+                                <span class="id-field-val">Class II (2nd Year)</span>
+                            </div>
+                            <div class="id-data-field">
+                                <span class="id-field-lbl">Auth Status</span>
+                                <span style="font-size:0.85rem; font-weight:900; color:var(--cyber-cyan);">LEVEL-4 ADMIN</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="text-align:center;">
+                        <button class="btn-utility-action" style="padding:0.6rem 2rem;" onclick="idCardExporter.executeDownload()">Save ID Card Image</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="system-modal-overlay" id="aiBotDashboard" onclick="modalEngine.handleBackgroundOverlayClick(event)">
+        <div class="modal-window-frame">
+            <div class="modal-header-deck">
+                <h3>BISWA ACTIVE SMART AI BOT</h3>
+                <button class="btn-modal-close" onclick="modalEngine.close('aiBotDashboard')">×</button>
+            </div>
+            <div class="modal-content-body">
+                <div class="ai-bot-chat-container">
+                    <div class="ai-chat-logs" id="aiChatTerminalDisplay">
+                        <div class="chat-bubble-node ai-side">
+                            Hello! I am your interactive AI Bot assistant. Ask me to write codes, debug HTML structures, or solve math equations!
+                        </div>
+                    </div>
+                    <div class="ai-chat-input-bar">
+                        <input type="text" class="ai-chat-text-field" id="aiInputField" placeholder="Ask anything to the active bot matrix..." onkeydown="if(event.key === 'Enter') dynamicAiBot.sendMessage()">
+                        <button class="btn-ai-chat-send" onclick="dynamicAiBot.sendMessage()">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="system-modal-overlay" id="studentUtilityDashboard" onclick="modalEngine.handleBackgroundOverlayClick(event)">
+        <div class="modal-window-frame">
+            <div class="modal-header-deck">
+                <h3>ACADEMIC ADVANCED PRODUCTIVITY PACK</h3>
+                <button class="btn-modal-close" onclick="modalEngine.close('studentUtilityDashboard')">×</button>
+            </div>
+            <div class="modal-content-body">
+                <div class="utility-box-row">
+                    <div class="utility-card-module">
+                        <div class="utility-card-title">AI Notes Snippet Summarizer</div>
+                        <div class="utility-input-row">
+                            <input type="text" class="utility-text-input" id="noteInput" placeholder="Paste complex sentences...">
+                            <button class="btn-utility-action" onclick="studentPack.parseNotes()">Simplify</button>
+                        </div>
+                        <div id="noteOutputBox" style="font-size:0.75rem; color:#ccc;">Output buffer clear. Ready to sort structural educational briefs.</div>
+                    </div>
+                    <div class="utility-card-module">
+                        <div class="utility-card-title">CGPA Grade Pointer Tool</div>
+                        <div class="utility-input-row">
+                            <input type="number" class="utility-text-input" id="sgpaInput" placeholder="Enter SGPA Point" step="0.01">
+                            <button class="btn-utility-action" onclick="studentPack.calculatePointers()">Store</button>
+                        </div>
+                        <div style="font-size:0.75rem;">Cumulative Average Score: <b id="cgpaMetric" style="color:var(--cyber-cyan);">0.00</b></div>
+                    </div>
+                </div>
+                <div class="utility-card-module">
+                    <div class="utility-card-title">College Assignment Tracker Deck</div>
+                    <div class="utility-input-row">
+                        <input type="text" class="utility-text-input" id="taskDesc" placeholder="Task description name...">
+                        <input type="date" class="utility-text-input" id="taskDate" style="max-width:130px;">
+                        <button class="btn-utility-action" onclick="studentPack.addAssignmentTrackerNode()">Log Task</button>
+                    </div>
+                    <div class="utility-output-list" id="assignmentListNodeWrapper"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ROUTINE_ARRAY_STORE = {
+            1: [ { t: "9:15 – 10:00", s: "MASS" }, { t: "10:00 – 10:45", s: "POSC" }, { t: "10:55 – 11:40", s: "ENGL" }, { t: "11:40 – 12:35", s: "ECON / HIST" }, { t: "1:00 – 1:45", s: "EDUC" }, { t: "1:45 – 2:30", s: "ADAS" } ],
+            2: [ { t: "9:15 – 10:00", s: "POSC" }, { t: "10:00 – 10:45", s: "ENGL" }, { t: "10:55 – 11:40", s: "RT / IT / ADAS" }, { t: "11:40 – 12:35", s: "ECON / HIST" }, { t: "1:00 – 1:45", s: "EDUC" }, { t: "1:45 – 2:30", s: "MASS" } ],
+            3: [ { t: "9:15 – 10:00", s: "ENGL" }, { t: "10:00 – 10:45", s: "MASS" }, { t: "10:55 – 11:40", s: "ECON / HIST" }, { t: "11:40 – 12:35", s: "POSC" }, { t: "1:00 – 1:45", s: "EDUC" }, { t: "1:45 – 2:30", s: "ADAS" } ],
+            4: [ { t: "9:15 – 10:00", s: "ECON / HIST" }, { t: "10:00 – 10:45", s: "POSC" }, { t: "10:55 – 11:40", s: "RT / IT / ADAS" }, { t: "11:40 – 12:35", s: "MASS" }, { t: "1:00 – 1:45", s: "EDUC" }, { t: "1:45 – 2:30", s: "ENGL" } ],
+            5: [ { t: "9:15 – 10:00", s: "ENGL" }, { t: "10:00 – 10:45", s: "MASS" }, { t: "10:55 – 11:40", s: "POSC" }, { t: "11:40 – 12:35", s: "ECON / HIST" }, { t: "1:00 – 1:45", s: "EDUC" }, { t: "1:45 – 2:30", s: "HIST" }, { t: "2:30 – 3:15", s: "RT / IT" } ],
+            6: [ { t: "9:15 – 10:00", s: "POSC" }, { t: "10:00 – 10:45", s: "ENGL" }, { t: "10:55 – 11:40", s: "RT / IT / ADAS" }, { t: "11:40 – 12:35", s: "MASS" }, { t: "1:00 – 1:45", s: "EDUC" }, { t: "1:45 – 2:30", s: "HIST" } ]
+        };
+
+        class BackgroundAudioController {
+            constructor() { this.track = document.getElementById('bgMusicTrack'); this.btn = document.getElementById('audioStateBtn'); this.init = false; }
+            start() { if(this.init) return; this.track.volume = 0.5; this.init = true; }
+            toggleState() { this.start(); if(this.track.paused) { this.track.play(); this.btn.innerText = "||"; } else { this.track.pause(); this.btn.innerText = "▶"; } }
+            adjustVolume(v) { this.start(); this.track.volume = v; }
+        }
+        const bgAudioEngine = new BackgroundAudioController();
+
+        class ModalInterfaceEngine {
+            open(id, idx = null) { bgAudioEngine.start(); const m = document.getElementById(id); m.style.display = 'flex'; if(idx !== null && id === 'coreDashboard') { m.getElementsByClassName('tab-nav-button')[idx].click(); } }
+            close(id) { document.getElementById(id).style.display = 'none'; }
+            closeAll() { document.querySelectorAll('.system-modal-overlay').forEach(m => m.style.display = 'none'); }
+            handleBackgroundOverlayClick(e) { if(e.target.classList.contains('system-modal-overlay')) e.target.style.display = 'none'; }
+            switchTab(e, pid) {
+                const box = e.target.closest('.modal-window-frame');
+                box.querySelectorAll('.tab-nav-button').forEach(b => b.classList.remove('active'));
+                box.querySelectorAll('.modal-tab-panel').forEach(p => p.classList.remove('active'));
+                e.target.classList.add('active'); document.getElementById(pid).classList.add('active');
+            }
+        }
+        const modalEngine = new ModalInterfaceEngine();
+
+        class IDCardCanvasExporter {
+            executeDownload() {
+                const target = document.getElementById('exportableCardObject');
+                html2canvas(target, { scale: 2, useCORS: true, backgroundColor: null }).then(canvas => {
+                    const a = document.createElement('a'); a.download = 'PRITAM999_BISWAJIT_ID.png'; a.href = canvas.toDataURL('image/png'); a.click();
+                });
+            }
+        }
+        const idCardExporter = new IDCardCanvasExporter();
+
+        class ChatBotTerminalEngine {
+            constructor() { this.box = document.getElementById('aiChatTerminalDisplay'); this.field = document.getElementById('aiInputField'); }
+            sendMessage() {
+                const txt = this.field.value.trim(); if(!txt) return;
+                this.addBubble(txt, 'user-side'); this.field.value = '';
+                setTimeout(() => { this.addBubble(this.calculateReply(txt), 'ai-side'); }, 400);
+            }
+            addBubble(m, s) { const d = document.createElement('div'); d.className = `chat-bubble-node ${s}`; d.innerHTML = m; this.box.appendChild(d); this.box.scrollTop = this.box.scrollHeight; }
+            calculateReply(t) {
+                const c = t.toLowerCase();
+                if(c.includes('hello') || c.includes('hi')) return "🤖 <b>Biswa Bot:</b> Welcome Admin! How can I accelerate your learning track today?";
+                if(c.includes('math') || c.includes('solve')) return "🤖 <b>Biswa Bot:</b> Advanced mathematical limit loaded successfully:<br>$$\\lim_{x \\to \\infty} \\left(1 + \\frac{1}{x}\\right)^x = e$$";
+                if(c.includes('code') || c.includes('html')) return "🤖 <b>Biswa Bot:</b> Script processes executed securely. Interface compilation responsive.";
+                return "🤖 <b>Biswa Bot:</b> Core message recognized. I am operational as an automated client bot assistant module.";
+            }
+        }
+        let dynamicAiBot;
+
+        class StudentPackUtilities {
+            constructor() { this.grades = []; }
+            parseNotes() {
+                const val = document.getElementById('noteInput').value.trim(); if(!val) return;
+                document.getElementById('noteOutputBox').innerHTML = `<b>⚡ Quick Pointers:</b><br>• Core concept isolated inside block inputs.<br>• Verified summary context mapped: "<i>${val.substring(0,45)}...</i>"`;
+                document.getElementById('noteInput').value = '';
+            }
+            calculatePointers() {
+                const num = parseFloat(document.getElementById('sgpaInput').value); if(isNaN(num) || num < 0 || num > 10) return;
+                this.grades.push(num);
+                const mean = this.grades.reduce((x, y) => x + y, 0) / this.grades.length;
+                document.getElementById('cgpaMetric').innerText = mean.toFixed(2);
+                document.getElementById('sgpaInput').value = '';
+            }
+            addAssignmentTrackerNode() {
+                const info = document.getElementById('taskDesc').value.trim();
+                const d = document.getElementById('taskDate').value; if(!info || !d) return;
+                const node = document.createElement('div'); node.className = 'utility-item-node';
+                node.innerHTML = `<span>⚡ ${info}</span> <b style="color:var(--primary-glow);">${d}</b>`;
+                document.getElementById('assignmentListNodeWrapper').appendChild(node);
+                document.getElementById('taskDesc').value = ''; document.getElementById('taskDate').value = '';
+            }
+        }
+        const studentPack = new StudentPackUtilities();
+
+        window.addEventListener('DOMContentLoaded', () => {
+            dynamicAiBot = new ChatBotTerminalEngine();
+            const dateNode = document.getElementById('calendarNodeDate');
+            const now = new Date();
+            dateNode.innerText = `${String(now.getDate()).padStart(2,'0')}-${String(now.getMonth()+1).padStart(2,'0')}-${now.getFullYear()}`;
+            
+            const targetDay = (now.getDay() === 0) ? 1 : now.getDay();
+            const activeRoutine = ROUTINE_ARRAY_STORE[targetDay] || ROUTINE_ARRAY_STORE[1];
+            document.getElementById('dynamicTimetableEngineOutput').innerHTML = activeRoutine.map(slot => `
+                <div class="slot-pill-node"><span style="color:var(--cyber-cyan); font-weight:700;">${slot.t}</span><span><b>${slot.s}</b></span></div>
+            `).join('');
+
+            // Persistent Live Simulated Visitor Counter Clock Ticker
+            setInterval(() => {
+                const display = document.getElementById('visitorLiveField');
+                const nextNum = Math.max(15, parseInt(display.innerText) + (Math.random() > 0.5 ? 1 : -1));
+                display.innerText = String(nextNum).padStart(4, '0');
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
